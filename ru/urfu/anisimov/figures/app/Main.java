@@ -63,35 +63,27 @@ public class Main {
 
     public static void calculate(Scanner scanner, FigureService service) {
         FigureType selectedType;
+        FigureType[] types = FigureType.values();
         while (true) {
             System.out.println("\nВыберите фигуру:");
-            System.out.println("1. " + FigureType.TRIANGLE.getTitle());
-            System.out.println("2. " + FigureType.RECTANGLE.getTitle());
+            for (int i = 0; i < types.length; i++) {
+                System.out.println((i + 1) + ". " + types[i].getTitle());
+            }
             System.out.print("Ваш выбор: ");
             int typeChoice = readInt(scanner);
-            if (typeChoice == 1) {
-                selectedType = FigureType.TRIANGLE;
-                break;
-            } else if (typeChoice == 2) {
-                selectedType = FigureType.RECTANGLE;
+            if (typeChoice >= 1 && typeChoice <= types.length) {
+                selectedType = types[typeChoice - 1];
                 break;
             }
-            System.out.println("Нет такого пункта. Введите 1 или 2");
+            System.out.println("Нет такого пункта. Введите число от 1 до " + types.length);
         }
 
         while (true) {
             System.out.print("Введите цвет фигуры: ");
             String color = scanner.next();
 
-            double firstSide;
-            double secondSide;
-            if (selectedType == FigureType.TRIANGLE) {
-                firstSide = readDouble(scanner, "Введите первый катет: ");
-                secondSide = readDouble(scanner, "Введите второй катет: ");
-            } else {
-                firstSide = readDouble(scanner, "Введите ширину: ");
-                secondSide = readDouble(scanner, "Введите высоту: ");
-            }
+            double firstSide = readDouble(scanner, selectedType.getFirstPrompt());
+            double secondSide = readDouble(scanner, selectedType.getSecondPrompt());
 
             try {
                 Figure figure = service.createAndSaveFigure(selectedType, color, firstSide, secondSide);
