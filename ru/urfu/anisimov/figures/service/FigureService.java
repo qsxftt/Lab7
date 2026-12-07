@@ -16,7 +16,7 @@ public class FigureService {
 
     public Figure createAndSaveFigure(FigureType type, String color, double firstSide, double secondSide) {
         if (type == null) {
-            throw new IllegalArgumentException("Тип фигуры не может быть null");
+            throw new IllegalArgumentException("Тип фигуры не может быть null"); // КИДАЕМ: тип null
         }
 
         Figure figure;
@@ -34,7 +34,7 @@ public class FigureService {
                 figure = rectangle;
                 break;
             default:
-                throw new IllegalArgumentException("Неизвестный тип фигуры: " + type);
+                throw new IllegalArgumentException("Неизвестный тип фигуры: " + type); // КИДАЕМ: неизвестный тип
         }
 
         CalculationResult result = new CalculationResult(
@@ -47,9 +47,9 @@ public class FigureService {
         return figure;
     }
 
-    public List<CalculationResult> getSortedHistory() throws EmptyHistoryException {
+    public List<CalculationResult> getSortedHistory() throws EmptyHistoryException { // ПРЕДУПРЕЖДАЕМ: пустая история
         if (history.isEmpty()) {
-            throw new EmptyHistoryException("История расчетов пока пуста. Сначала выполните хотя бы один расчет.");
+            throw new EmptyHistoryException("История расчетов пока пуста. Сначала выполните хотя бы один расчет."); // КИДАЕМ: пустая история
         }
 
         List<CalculationResult> sorted = new ArrayList<>(history);

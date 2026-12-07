@@ -43,8 +43,8 @@ public class Main {
     public static int readInt(Scanner scanner) {
         String raw = scanner.next();
         try {
-            return Integer.parseInt(raw);
-        } catch (NumberFormatException ex) {
+            return Integer.parseInt(raw); // ОПАСНО: не число
+        } catch (NumberFormatException ex) { // ЛОВИМ: не число
             return -1;
         }
     }
@@ -54,8 +54,8 @@ public class Main {
             System.out.print(text);
             String raw = scanner.next();
             try {
-                return Double.parseDouble(raw);
-            } catch (NumberFormatException ex) {
+                return Double.parseDouble(raw); // ОПАСНО: не число
+            } catch (NumberFormatException ex) { // ЛОВИМ: не число
                 System.out.println("Ошибка ввода (NumberFormatException): '" + raw + "' не является числом. Повторите попытку.");
             }
         }
@@ -86,10 +86,10 @@ public class Main {
             double secondSide = readDouble(scanner, selectedType.getSecondPrompt());
 
             try {
-                Figure figure = service.createAndSaveFigure(selectedType, color, firstSide, secondSide);
+                Figure figure = service.createAndSaveFigure(selectedType, color, firstSide, secondSide); // ОПАСНО: сторона/цвет
                 System.out.println("Результат: " + figure.getInfo());
                 break;
-            } catch (InvalidFigureDimensionException | IllegalArgumentException ex) {
+            } catch (InvalidFigureDimensionException | IllegalArgumentException ex) { // ЛОВИМ: сторона/цвет
                 System.out.println("Ошибка параметров: " + ex.getMessage() + " Попробуйте снова.");
             }
         }
@@ -97,12 +97,12 @@ public class Main {
 
     public static void showHistory(FigureService service) {
         try {
-            List<CalculationResult> sorted = service.getSortedHistory();
+            List<CalculationResult> sorted = service.getSortedHistory(); // ОПАСНО: пустая история
             System.out.println("\nИстория расчетов (отсортирована по площади):");
             for (int i = 0; i < sorted.size(); i++) {
                 System.out.println((i + 1) + ") " + sorted.get(i).formatResult());
             }
-        } catch (EmptyHistoryException ex) {
+        } catch (EmptyHistoryException ex) { // ЛОВИМ: пустая история
             System.out.println("\nОбработано проверяемое исключение: " + ex.getMessage());
         }
     }
@@ -133,27 +133,27 @@ public class Main {
         System.out.println("\n--- 2. Демонстрация обработки исключений ---");
 
         try {
-            Double.parseDouble("abc");
-        } catch (NumberFormatException ex) {
+            Double.parseDouble("abc"); // КИДАЕМ: не число
+        } catch (NumberFormatException ex) { // ЛОВИМ: не число
             System.out.println("[Стандартное NumberFormatException] Неверный формат числа: " + ex.getMessage());
         }
 
         try {
-            new RightTriangle("", 3, 4);
-        } catch (IllegalArgumentException ex) {
+            new RightTriangle("", 3, 4); // КИДАЕМ: пустой цвет
+        } catch (IllegalArgumentException ex) { // ЛОВИМ: пустой цвет
             System.out.println("[Стандартное IllegalArgumentException] " + ex.getMessage());
         }
 
         FigureService emptyService = new FigureService();
         try {
-            emptyService.getSortedHistory();
-        } catch (EmptyHistoryException ex) {
+            emptyService.getSortedHistory(); // КИДАЕМ: пустая история
+        } catch (EmptyHistoryException ex) { // ЛОВИМ: пустая история
             System.out.println("[Собственное checked EmptyHistoryException] " + ex.getMessage());
         }
 
         try {
-            new RightTriangle("Красный", -5, 4);
-        } catch (InvalidFigureDimensionException ex) {
+            new RightTriangle("Красный", -5, 4); // КИДАЕМ: сторона <= 0
+        } catch (InvalidFigureDimensionException ex) { // ЛОВИМ: сторона <= 0
             System.out.println("[Собственное unchecked InvalidFigureDimensionException] " + ex.getMessage());
         }
     }

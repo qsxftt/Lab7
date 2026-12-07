@@ -8,10 +8,10 @@ public abstract class Figure implements Comparable<Figure> {
 
     public Figure(FigureType type, String color) {
         if (type == null) {
-            throw new IllegalArgumentException("Тип фигуры не может быть null");
+            throw new IllegalArgumentException("Тип фигуры не может быть null"); // КИДАЕМ: тип null
         }
         if (color == null || color.trim().isEmpty()) {
-            throw new IllegalArgumentException("Цвет фигуры не может быть пустым");
+            throw new IllegalArgumentException("Цвет фигуры не может быть пустым"); // КИДАЕМ: пустой цвет
         }
         this.type = type;
         this.color = color;
@@ -23,7 +23,7 @@ public abstract class Figure implements Comparable<Figure> {
 
     public void setType(FigureType type) {
         if (type == null) {
-            throw new IllegalArgumentException("Тип фигуры не может быть null");
+            throw new IllegalArgumentException("Тип фигуры не может быть null"); // КИДАЕМ: тип null
         }
         this.type = type;
     }
@@ -38,7 +38,7 @@ public abstract class Figure implements Comparable<Figure> {
 
     public void setColor(String color) {
         if (color == null || color.trim().isEmpty()) {
-            throw new IllegalArgumentException("Цвет фигуры не может быть пустым");
+            throw new IllegalArgumentException("Цвет фигуры не может быть пустым"); // КИДАЕМ: пустой цвет
         }
         this.color = color;
     }

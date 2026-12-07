@@ -11,10 +11,10 @@ public class RightTriangle extends Figure {
     public RightTriangle(String color, double a, double b) {
         super(FigureType.TRIANGLE, color);
         if (a <= 0) {
-            throw new InvalidFigureDimensionException("Первый катет должен быть больше 0, передано: " + a);
+            throw new InvalidFigureDimensionException("Первый катет должен быть больше 0, передано: " + a); // КИДАЕМ: сторона <= 0
         }
         if (b <= 0) {
-            throw new InvalidFigureDimensionException("Второй катет должен быть больше 0, передано: " + b);
+            throw new InvalidFigureDimensionException("Второй катет должен быть больше 0, передано: " + b); // КИДАЕМ: сторона <= 0
         }
         this.a = a;
         this.b = b;
@@ -26,7 +26,7 @@ public class RightTriangle extends Figure {
 
     public void setA(double a) {
         if (a <= 0) {
-            throw new InvalidFigureDimensionException("Катет должен быть больше 0, передано: " + a);
+            throw new InvalidFigureDimensionException("Катет должен быть больше 0, передано: " + a); // КИДАЕМ: сторона <= 0
         }
         this.a = a;
     }
@@ -37,7 +37,7 @@ public class RightTriangle extends Figure {
 
     public void setB(double b) {
         if (b <= 0) {
-            throw new InvalidFigureDimensionException("Катет должен быть больше 0, передано: " + b);
+            throw new InvalidFigureDimensionException("Катет должен быть больше 0, передано: " + b); // КИДАЕМ: сторона <= 0
         }
         this.b = b;
     }

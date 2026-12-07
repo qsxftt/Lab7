@@ -18,18 +18,11 @@ public record CalculationResult(
     }
 
     public String formatResult() {
-        String actionText;
-        switch (type) {
-            case TRIANGLE:
-                actionText = "Расчёт гипотенузы";
-                break;
-            case RECTANGLE:
-                actionText = "Расчёт диагонали";
-                break;
-            default:
-                actionText = "Расчёт";
-                break;
-        }
+        String actionText = switch (type) {
+            case TRIANGLE -> "Расчёт гипотенузы";
+            case RECTANGLE -> "Расчёт диагонали";
+            default -> "Расчёт";
+        };
         return actionText + " (" + type.getTitle() + ", цвет: " + color + "): "
                 + type.getLineName() + " = " + mainLine + ", площадь = " + area;
     }

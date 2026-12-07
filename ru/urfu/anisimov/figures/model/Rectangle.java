@@ -11,10 +11,10 @@ public class Rectangle extends Figure {
     public Rectangle(String color, double width, double height) {
         super(FigureType.RECTANGLE, color);
         if (width <= 0) {
-            throw new InvalidFigureDimensionException("Ширина должна быть больше 0, передано: " + width);
+            throw new InvalidFigureDimensionException("Ширина должна быть больше 0, передано: " + width); // КИДАЕМ: сторона <= 0
         }
         if (height <= 0) {
-            throw new InvalidFigureDimensionException("Высота должна быть больше 0, передано: " + height);
+            throw new InvalidFigureDimensionException("Высота должна быть больше 0, передано: " + height); // КИДАЕМ: сторона <= 0
         }
         this.width = width;
         this.height = height;
@@ -26,7 +26,7 @@ public class Rectangle extends Figure {
 
     public void setWidth(double width) {
         if (width <= 0) {
-            throw new InvalidFigureDimensionException("Ширина должна быть больше 0, передано: " + width);
+            throw new InvalidFigureDimensionException("Ширина должна быть больше 0, передано: " + width); // КИДАЕМ: сторона <= 0
         }
         this.width = width;
     }
@@ -37,7 +37,7 @@ public class Rectangle extends Figure {
 
     public void setHeight(double height) {
         if (height <= 0) {
-            throw new InvalidFigureDimensionException("Высота должна быть больше 0, передано: " + height);
+            throw new InvalidFigureDimensionException("Высота должна быть больше 0, передано: " + height); // КИДАЕМ: сторона <= 0
         }
         this.height = height;
     }
